@@ -1,0 +1,836 @@
+import { NarrativeScene } from '../game/types';
+
+export const SCENES_PART_1: NarrativeScene[] = [
+  // =========================================================================
+  // CHAPTER 01 — THE ORIGINAL YEARS (2008–2021)
+  // =========================================================================
+  {
+    id: 'ch1_courtyard_soum',
+    chapterId: 1,
+    title: 'The Chalk Circle',
+    yearLabel: '2014',
+    locationLabel: 'School Courtyard · Morning Bell',
+    perspectiveId: 'soum',
+    perspectiveNote: 'Viewed from Soum’s bench near the concrete stairwell',
+    backdrop: 'courtyard_morning',
+    ambientAudio: 'morning_breeze',
+    timelineOrder: 1,
+    unlockMemoryOnComplete: 'mem_courtyard_bench',
+    summary: 'Early childhood routines establish how each classmate already occupies a different distance from the center of the yard.',
+    lines: [
+      {
+        id: 'c1s1_1',
+        speaker: 'narrator',
+        text: 'Before any memory becomes a story people argue about, it is only dust over painted brick and a bell ringing two minutes late.',
+        pauseMs: 300,
+        actors: [
+          { characterId: 'avi', expression: 'happy', position: 'left', emphasis: 'quiet' },
+          { characterId: 'adi', expression: 'neutral', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c1s1_2',
+        speaker: 'soum',
+        speakerLabel: 'Soum — Viewpoint',
+        text: 'From the bottom step you can tell who runs the game before anyone throws the ball. Alky sets the chalk line. Avi laughs loudest when someone steps over it.',
+        actors: [
+          { characterId: 'soum', expression: 'neutral', position: 'center', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c1s1_3',
+        speaker: 'alky',
+        text: 'Inside the line or out—pick one before the whistle goes.',
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'avi', expression: 'smirk', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c1s1_4',
+        speaker: 'avi',
+        expression: 'smirk',
+        text: 'He’s still measuring the chalk with his eyes. Hurry up, man.',
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'left', emphasis: 'quiet' },
+          { characterId: 'avi', expression: 'smirk', position: 'right', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c1s1_5',
+        speaker: 'adi',
+        expression: 'happy',
+        text: 'Leave him. Half the yard hasn’t even finished tying their laces.',
+        actors: [
+          { characterId: 'adi', expression: 'happy', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'neutral', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c1s1_6',
+        speaker: 'soum',
+        text: 'Nobody notices who stays near the verandah with their own notebooks. Or who sits quiet because they are actually watching how everyone shifts around the noise.',
+        actors: [
+          { characterId: 'soum', expression: 'neutral', position: 'center', emphasis: 'active' },
+        ],
+      },
+    ],
+    choices: [
+      {
+        id: 'c1s1_watch_group',
+        label: 'Follow Adi toward the quieter edge of the corridor',
+        subtext: 'Notice how reassurance keeps tension low without changing the circle.',
+        nextSceneId: 'ch1_corridor_adi',
+        effect: {
+          relationships: { adi: 6, soum: 4 },
+          dynamics: { clarityOfMemory: 4, groupPressure: -2 },
+          perspectiveShiftDelta: 1,
+          insightDelta: 2,
+        },
+      },
+      {
+        id: 'c1s1_shift_silvy',
+        label: 'Shift viewpoint to Silvy’s classroom row',
+        subtext: 'See an ordinary school morning completely outside the boys’ circle.',
+        nextSceneId: 'ch1_classroom_silvy',
+        effect: {
+          relationships: { silvy: 4, soum: 2 },
+          dynamics: { independentGrowth: 8, clarityOfMemory: 5 },
+          perspectiveShiftDelta: 2,
+          insightDelta: 3,
+          flags: { noticedSilvyIndependenceEarly: true },
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'ch1_corridor_adi',
+    chapterId: 1,
+    title: 'Small Truces',
+    yearLabel: '2017',
+    locationLabel: 'Middle School Stairwell · Lunch Break',
+    perspectiveId: 'adi',
+    perspectiveNote: 'Viewed through Adi’s habit of smoothing sharp edges',
+    backdrop: 'school_corridor',
+    ambientAudio: 'corridor_murmur',
+    timelineOrder: 2,
+    summary: 'Adi keeps small arguments from escalating, establishing a reassuring instinct that will later carry unintended weight.',
+    lines: [
+      {
+        id: 'c1s2_1',
+        speaker: 'adi',
+        expression: 'thinking',
+        speakerLabel: 'Adi — Viewpoint',
+        text: 'If you keep your voice two notches lower than everyone else’s, people usually mistake calm for wisdom.',
+        actors: [
+          { characterId: 'adi', expression: 'thinking', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'side_profile', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c1s2_2',
+        speaker: 'sweik',
+        expression: 'side_profile',
+        variant: 'a',
+        text: 'Alky keeps turning every small comment into a contest.',
+        actors: [
+          { characterId: 'adi', expression: 'neutral', position: 'left', emphasis: 'quiet' },
+          { characterId: 'sweik', expression: 'side_profile', variant: 'a', position: 'right', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c1s2_3',
+        speaker: 'adi',
+        expression: 'happy',
+        text: 'He just likes things moving. Don’t make a whole afternoon out of it.',
+        actors: [
+          { characterId: 'adi', expression: 'happy', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'looking_down', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c1s2_4',
+        speaker: 'narrator',
+        text: 'It is a harmless sentence on a Thursday lunch break. Years later, the exact same habit will sit at a much quieter doorway.',
+        pauseMs: 400,
+      },
+    ],
+    nextSceneId: 'ch1_classroom_silvy',
+  },
+
+  {
+    id: 'ch1_classroom_silvy',
+    chapterId: 1,
+    title: 'Two Notebooks on One Desk',
+    yearLabel: '2018',
+    locationLabel: 'Third-Floor Classroom · Afternoon',
+    perspectiveId: 'silvy',
+    perspectiveNote: 'Observable events only — no invented private thoughts',
+    backdrop: 'courtyard_morning',
+    ambientAudio: 'morning_breeze',
+    timelineOrder: 3,
+    unlockMemoryOnComplete: 'mem_different_notes',
+    summary: 'Silvy’s ordinary routine unfolds cleanly on its own terms, entirely separate from how the boys’ circle organizes itself.',
+    lines: [
+      {
+        id: 'c1s3_1',
+        speaker: 'narrator',
+        text: 'By the second window row, the afternoon light hits the ruled paper evenly. Silvy checks the timetable twice and underlines the exam date in neat ink.',
+        actors: [
+          { characterId: 'silvy', expression: 'neutral', position: 'center', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c1s3_2',
+        speaker: 'narrator',
+        text: 'Across the aisle, Avi drops a ruler loudly enough to make two rows turn. Silvy does not look up. She finishes copying the last line and zips her pencil case.',
+        actors: [
+          { characterId: 'silvy', expression: 'determined', position: 'right', emphasis: 'active' },
+          { characterId: 'avi', expression: 'surprised', position: 'left', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c1s3_3',
+        speaker: 'silvy',
+        expression: 'neutral',
+        text: 'You missed the margin note on page forty. Check before the bell.',
+        actors: [
+          { characterId: 'silvy', expression: 'neutral', position: 'center', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c1s3_4',
+        speaker: 'narrator',
+        text: 'She speaks to the classmate beside her, gathers her books, and leaves with her own circle before the corridor gets crowded. Nothing about her afternoon belongs to anyone else’s story.',
+        pauseMs: 350,
+        actors: [
+          { characterId: 'silvy', expression: 'side_profile', position: 'center', emphasis: 'quiet' },
+        ],
+      },
+    ],
+    nextSceneId: 'ch1_interlude_beyonder',
+  },
+
+  {
+    id: 'ch1_interlude_beyonder',
+    chapterId: 1,
+    title: 'Threshold I — The Name on the Margin',
+    yearLabel: '2020',
+    locationLabel: 'An Unlit Study Between Years',
+    perspectiveId: 'beyonder',
+    perspectiveNote: 'Beyonders speak exclusively with Sweik',
+    backdrop: 'beyonder_threshold',
+    ambientAudio: 'threshold_drone',
+    isBeyonderInterlude: true,
+    timelineOrder: 4,
+    unlockMemoryOnComplete: 'mem_beyonder_first_name',
+    summary: 'The first Beyonder speaks solely to Sweik, framing the story as an examination of perception rather than fate.',
+    lines: [
+      {
+        id: 'c1b_1',
+        speaker: 'beyonder',
+        speakerLabel: 'Beyonder I — The Archivist',
+        text: 'Sit a moment, Sweik. You haven’t entered the noisy years yet.',
+        pauseMs: 350,
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'confused', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c1b_2',
+        speaker: 'sweik',
+        expression: 'confused',
+        variant: 'a',
+        speakerLabel: 'Sweik',
+        text: 'Who is asking? Nobody else in the room speaks this quietly anymore.',
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'quiet' },
+          { characterId: 'sweik', expression: 'confused', variant: 'a', position: 'right', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c1b_3',
+        speaker: 'beyonder',
+        speakerLabel: 'Beyonder I — The Archivist',
+        text: 'We speak only to you, Sweik—never to her, never to Alky’s circle. Consider us the quiet index at the back of your own memory.',
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'thinking', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c1b_4',
+        speaker: 'beyonder',
+        speakerLabel: 'Beyonder I — The Archivist',
+        text: 'Even before the corridor talks, notice how quickly a group forgets who stays quiet—and how easily it fills her silence with guesses.',
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'looking_down', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+    ],
+    choices: [
+      {
+        id: 'c1b_ask_fact',
+        label: '“Then tell me only what actually happened.”',
+        subtext: 'Anchor memory to observable record over speculation.',
+        nextSceneId: 'ch2_corridor_avi',
+        effect: {
+          dynamics: { clarityOfMemory: 10 },
+          insightDelta: 4,
+          boundaryRespectDelta: 4,
+          flags: { soughtFactsEarly: true },
+        },
+      },
+      {
+        id: 'c1b_ask_why',
+        label: '“Why do ordinary afternoons turn heavy years later?”',
+        subtext: 'Lean into reflection without rewriting the past.',
+        nextSceneId: 'ch2_corridor_avi',
+        effect: {
+          dynamics: { hesitationWeight: 6, clarityOfMemory: 4 },
+          insightDelta: 3,
+          perspectiveShiftDelta: 1,
+        },
+      },
+    ],
+  },
+
+  // =========================================================================
+  // CHAPTER 02 — THE RUMOURS (2021–2023)
+  // =========================================================================
+  {
+    id: 'ch2_corridor_avi',
+    chapterId: 2,
+    title: 'Three Desks, Four Versions',
+    yearLabel: '2022',
+    locationLabel: 'East Corridor · After Third Period',
+    perspectiveId: 'avi',
+    perspectiveNote: 'Viewed from Avi’s perspective — banter before consequence',
+    backdrop: 'school_corridor',
+    ambientAudio: 'corridor_murmur',
+    timelineOrder: 5,
+    unlockMemoryOnComplete: 'mem_rumour_velocity',
+    summary: 'Rumours gain speed precisely because no single person feels responsible for inventing the version they repeat.',
+    lines: [
+      {
+        id: 'c2s1_1',
+        speaker: 'avi',
+        expression: 'smirk',
+        speakerLabel: 'Avi — Viewpoint',
+        text: 'Nobody sets out to write a scandal between math and physics. You just repeat one line with an eyebrow raised, and the room does the rest for free.',
+        actors: [
+          { characterId: 'avi', expression: 'smirk', position: 'left', emphasis: 'active' },
+          { characterId: 'soum', expression: 'neutral', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c2s1_2',
+        speaker: 'avi',
+        expression: 'happy',
+        text: 'Oh, so you’re just going to stare at the courtyard wall all term? Everyone in row two already knows you’re waiting for someone to say her name first.',
+        actors: [
+          { characterId: 'avi', expression: 'happy', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'tired', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c2s1_3',
+        speaker: 'sweik',
+        expression: 'confused',
+        variant: 'a',
+        text: 'Who said that? I didn’t ask anyone to talk about it.',
+        actors: [
+          { characterId: 'avi', expression: 'smirk', position: 'left', emphasis: 'quiet' },
+          { characterId: 'sweik', expression: 'confused', variant: 'a', position: 'right', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c2s1_4',
+        speaker: 'soum',
+        text: 'I didn’t start it. I just heard it pass from desk to desk.',
+        actors: [
+          { characterId: 'soum', expression: 'neutral', position: 'center', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c2s1_5',
+        speaker: 'alky',
+        text: 'If nobody says it out loud, it just sits in the corridor forever.',
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'adi', expression: 'thinking', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c2s1_6',
+        speaker: 'adi',
+        expression: 'neutral',
+        text: 'People forget in a week. You’re carrying two months of it in one afternoon.',
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'left', emphasis: 'quiet' },
+          { characterId: 'adi', expression: 'neutral', position: 'right', emphasis: 'active' },
+        ],
+      },
+    ],
+    choices: [
+      {
+        id: 'c2s1_alky_lens',
+        label: 'Examine how Alky frames the moment',
+        subtext: 'Understand why urgency can disguise itself as helpfulness.',
+        nextSceneId: 'ch2_veranda_alky',
+        effect: {
+          relationships: { alky: 5, avi: 2 },
+          dynamics: { groupPressure: 8, clarityOfMemory: 4 },
+          perspectiveShiftDelta: 1,
+        },
+      },
+      {
+        id: 'c2s1_silvy_lens',
+        label: 'Cut immediately to Silvy’s side of the hallway',
+        subtext: 'Observe hearsay from the standpoint of someone who never authorized it.',
+        nextSceneId: 'ch2_veranda_silvy',
+        effect: {
+          relationships: { silvy: 5 },
+          dynamics: { independentGrowth: 8, clarityOfMemory: 8 },
+          boundaryRespectDelta: 6,
+          perspectiveShiftDelta: 2,
+          insightDelta: 3,
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'ch2_veranda_alky',
+    chapterId: 2,
+    title: 'Momentum',
+    yearLabel: '2022',
+    locationLabel: 'School Gate · Late Dismissal',
+    perspectiveId: 'alky',
+    perspectiveNote: 'Viewed from Alky’s standpoint as the instigator',
+    backdrop: 'school_corridor',
+    ambientAudio: 'corridor_murmur',
+    timelineOrder: 6,
+    summary: 'Alky genuinely believes pushing hesitation out into the open solves awkwardness faster than leaving it alone.',
+    lines: [
+      {
+        id: 'c2s2_1',
+        speaker: 'alky',
+        speakerLabel: 'Alky — Viewpoint',
+        text: 'Watch any group long enough and you realize everyone waits for one person to turn a whisper into an errand. Nobody hates silence—they just hate waiting inside it.',
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'center', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c2s2_2',
+        speaker: 'avi',
+        expression: 'determined',
+        text: 'So? We actually go ask this week or keep listening to everyone stall?',
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'left', emphasis: 'quiet' },
+          { characterId: 'avi', expression: 'determined', position: 'right', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c2s2_3',
+        speaker: 'alky',
+        text: 'Give it a push. Once it’s said in front of someone, everyone stops guessing.',
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'adi', expression: 'confused', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c2s2_4',
+        speaker: 'narrator',
+        text: 'Not once does anyone ask whether the person being talked about wants a group arriving at her door.',
+        pauseMs: 420,
+      },
+    ],
+    nextSceneId: 'ch2_veranda_silvy',
+  },
+
+  {
+    id: 'ch2_veranda_silvy',
+    chapterId: 2,
+    title: 'A Corridor She Did Not Enter',
+    yearLabel: '2022–2023',
+    locationLabel: 'Outer Veranda · Closing Bell',
+    perspectiveId: 'silvy',
+    perspectiveNote: 'Observable record — Silvy’s agency stays intact',
+    backdrop: 'courtyard_morning',
+    ambientAudio: 'morning_breeze',
+    timelineOrder: 7,
+    unlockMemoryOnComplete: 'mem_unasked_permission',
+    summary: 'Words travel cleanly over someone’s head while they carry on with their own day, untouched until others force the conversation onto their doorstep.',
+    lines: [
+      {
+        id: 'c2s3_1',
+        speaker: 'narrator',
+        text: 'By the time the stairwell empties, Silvy is already fastening the strap of her bag. Two classmates drop their voices when she passes the noticeboard.',
+        actors: [
+          { characterId: 'silvy', expression: 'side_profile', position: 'center', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c2s3_2',
+        speaker: 'narrator',
+        text: 'She pauses for a single beat—looks once down the empty corridor, gives no reply to the whisper, and keeps walking toward the front gate.',
+        actors: [
+          { characterId: 'silvy', expression: 'determined', position: 'center', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c2s3_3',
+        speaker: 'narrator',
+        text: 'No hidden diary entry is written here. No private monologue is invented. What remains on record is simple: she did not join the rumour, and she did not invite it home.',
+        pauseMs: 360,
+        actors: [
+          { characterId: 'silvy', expression: 'neutral', position: 'center', emphasis: 'quiet' },
+        ],
+      },
+    ],
+    nextSceneId: 'ch2_interlude_beyonder',
+  },
+
+  {
+    id: 'ch2_interlude_beyonder',
+    chapterId: 2,
+    title: 'Threshold II — Borrowed Volume',
+    yearLabel: '2023',
+    locationLabel: 'Threshold Before the Afternoon',
+    perspectiveId: 'beyonder',
+    perspectiveNote: 'Beyonders speak exclusively with Sweik',
+    backdrop: 'beyonder_threshold',
+    ambientAudio: 'threshold_drone',
+    isBeyonderInterlude: true,
+    timelineOrder: 8,
+    summary: 'The Second Beyonder asks Sweik how silence reacts when surrounded by borrowed certainty.',
+    lines: [
+      {
+        id: 'c2b_1',
+        speaker: 'beyonder',
+        speakerLabel: 'Beyonder II — The Witness',
+        text: 'Four voices leaned over one quiet street, Sweik. And yet only one of you will later remember standing still.',
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'fearful', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c2b_2',
+        speaker: 'sweik',
+        expression: 'looking_down',
+        variant: 'a',
+        speakerLabel: 'Sweik',
+        text: 'If I tell them to stop, it just sounds like I’m proving the rumour right.',
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'quiet' },
+          { characterId: 'sweik', expression: 'looking_down', variant: 'a', position: 'right', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c2b_3',
+        speaker: 'beyonder',
+        speakerLabel: 'Beyonder II — The Witness',
+        text: 'That is the trap of embarrassment: it convinces you that staying inside someone else’s plan costs less than stepping out of it.',
+        pauseMs: 360,
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'sad', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+    ],
+    nextSceneId: 'ch3_walk_alky',
+  },
+
+  // =========================================================================
+  // CHAPTER 03 — THE HOUSE (Central Shared Event — Preserved Dialogue)
+  // =========================================================================
+  {
+    id: 'ch3_walk_alky',
+    chapterId: 3,
+    title: 'The Lane Before the Gate',
+    yearLabel: 'Chapter 03',
+    locationLabel: 'Residential Lane · Late Afternoon',
+    perspectiveId: 'alky',
+    perspectiveNote: 'Shifting into Alky’s momentum outside Silvy’s home',
+    backdrop: 'house_gate',
+    ambientAudio: 'dusk_tension',
+    timelineOrder: 9,
+    summary: 'The group walks together toward Silvy’s house. Ordinary afternoon light sharpens into pressure.',
+    lines: [
+      {
+        id: 'c3s1_1',
+        speaker: 'narrator',
+        text: 'Warm asphalt. A ceiling fan visible through a half-drawn curtain. Nothing dramatic happens on the street outside—only five pairs of shoes slowing down at the same iron gate.',
+        pauseMs: 500,
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'left', emphasis: 'quiet' },
+          { characterId: 'sweik', expression: 'fearful', variant: 'a', position: 'center', emphasis: 'quiet' },
+          { characterId: 'avi', expression: 'smirk', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s1_2',
+        speaker: 'alky',
+        speakerLabel: 'Alky — The Instigator',
+        text: 'We walked all the way here. Don’t turn back at the gate now.',
+        pauseMs: 420,
+        actors: [
+          { characterId: 'alky', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'fearful', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s1_3',
+        speaker: 'adi',
+        expression: 'neutral',
+        speakerLabel: 'Adi — The Reassurer',
+        text: 'Don’t overthink.',
+        isPreservedQuote: true,
+        pauseMs: 520,
+        actors: [
+          { characterId: 'adi', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'looking_down', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s1_4',
+        speaker: 'narrator',
+        text: 'Nobody checks their watch. Behind the screen door, footsteps come closer.',
+        pauseMs: 650,
+      },
+    ],
+    nextSceneId: 'ch3_threshold_sweik',
+  },
+
+  {
+    id: 'ch3_threshold_sweik',
+    chapterId: 3,
+    title: 'The House',
+    yearLabel: 'Chapter 03',
+    locationLabel: 'Silvy’s Doorway · Preserved Scene',
+    perspectiveId: 'sweik',
+    perspectiveNote: 'Central shared event — established dialogue preserved verbatim',
+    backdrop: 'house_gate',
+    ambientAudio: 'dusk_tension',
+    timelineOrder: 10,
+    unlockMemoryOnComplete: 'mem_the_house_exchange',
+    summary: 'The exact preserved exchange at Silvy’s doorway. Restrained pauses, stillness, and the weight of being watched.',
+    lines: [
+      {
+        id: 'c3s2_1',
+        speaker: 'narrator',
+        text: 'The inner door opens half a step. The light inside the room is cooler than the lane behind them.',
+        pauseMs: 600,
+        actors: [
+          { characterId: 'silvy', expression: 'confused', position: 'right', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'looking_down', variant: 'a', position: 'left', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s2_2',
+        speaker: 'silvy',
+        expression: 'confused',
+        speakerLabel: 'Silvy',
+        text: 'What? What do you want from me?',
+        isPreservedQuote: true,
+        pauseMs: 850,
+        actors: [
+          { characterId: 'silvy', expression: 'confused', position: 'right', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'fearful', variant: 'a', position: 'left', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s2_3',
+        speaker: 'narrator',
+        text: 'A pause stretches across the tiled threshold. Too many ears behind one shoulder.',
+        pauseMs: 700,
+      },
+      {
+        id: 'c3s2_4',
+        speaker: 'avi',
+        expression: 'smirk',
+        speakerLabel: 'Avi',
+        text: 'Come in, bro. Speak up.',
+        isPreservedQuote: true,
+        pauseMs: 620,
+        actors: [
+          { characterId: 'avi', expression: 'smirk', position: 'left', emphasis: 'active' },
+          { characterId: 'silvy', expression: 'angry', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s2_5',
+        speaker: 'adi',
+        expression: 'neutral',
+        speakerLabel: 'Adi',
+        text: 'Don’t overthink.',
+        isPreservedQuote: true,
+        pauseMs: 580,
+        actors: [
+          { characterId: 'adi', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'looking_down', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s2_6',
+        speaker: 'soum',
+        speakerLabel: 'Soum',
+        text: '(Soum giggles quietly from the corner.)',
+        isPreservedQuote: true,
+        isWhisper: true,
+        pauseMs: 800,
+        actors: [
+          { characterId: 'soum', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'silvy', expression: 'angry', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s2_7',
+        speaker: 'sweik',
+        expression: 'looking_down',
+        variant: 'a',
+        speakerLabel: 'Sweik',
+        text: 'Nothing.',
+        isPreservedQuote: true,
+        pauseMs: 1000,
+        actors: [
+          { characterId: 'sweik', expression: 'looking_down', variant: 'a', position: 'left', emphasis: 'active' },
+          { characterId: 'silvy', expression: 'neutral', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s2_8',
+        speaker: 'narrator',
+        text: 'No one enters. Nothing further happens. The afternoon simply holds that single word inside the doorway until the group steps back down the lane.',
+        pauseMs: 750,
+      },
+    ],
+    choices: [
+      {
+        id: 'c3_view_soum',
+        label: 'Revisit the corner where Soum stood',
+        subtext: 'See how a brief giggle registered differently from the edge of the room.',
+        nextSceneId: 'ch3_echo_soum',
+        effect: {
+          relationships: { soum: 5 },
+          dynamics: { groupPressure: 4, clarityOfMemory: 6 },
+          perspectiveShiftDelta: 2,
+          insightDelta: 3,
+        },
+      },
+      {
+        id: 'c3_view_beyonder',
+        label: 'Step directly into the quiet after the gate closes',
+        subtext: 'Hear how the Beyonder reflects solely with Sweik.',
+        nextSceneId: 'ch3_interlude_beyonder',
+        effect: {
+          dynamics: { hesitationWeight: 8, clarityOfMemory: 4 },
+          insightDelta: 2,
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'ch3_echo_soum',
+    chapterId: 3,
+    title: 'From the Corner',
+    yearLabel: 'Chapter 03 · Alternate Angle',
+    locationLabel: 'Edge of the Threshold',
+    perspectiveId: 'soum',
+    perspectiveNote: 'Same afternoon, revisited from Soum’s corner',
+    backdrop: 'house_gate',
+    ambientAudio: 'dusk_tension',
+    timelineOrder: 11,
+    unlockMemoryOnComplete: 'mem_giggle_echo',
+    summary: 'To the audience, awkwardness releases as a giggle. To the two people standing in the doorway, it fixes the silence like glass.',
+    lines: [
+      {
+        id: 'c3s3_1',
+        speaker: 'soum',
+        speakerLabel: 'Soum — Viewpoint',
+        text: 'When people freeze like that, you don’t think you’re watching a turning point. You just laugh because the air feels too stiff to swallow.',
+        actors: [
+          { characterId: 'soum', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'avi', expression: 'confused', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3s3_2',
+        speaker: 'narrator',
+        text: 'Outside on the pavement, Alky glances back once. Adi adjusts his glasses. Nobody speaks for half a block—and each one is already filing away a different afternoon.',
+        pauseMs: 500,
+        actors: [
+          { characterId: 'adi', expression: 'looking_down', position: 'left', emphasis: 'quiet' },
+          { characterId: 'alky', expression: 'neutral', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+    ],
+    nextSceneId: 'ch3_interlude_beyonder',
+  },
+
+  {
+    id: 'ch3_interlude_beyonder',
+    chapterId: 3,
+    title: 'Threshold III — One Word in the Doorway',
+    yearLabel: 'After The House',
+    locationLabel: 'Between Afternoon and Evening',
+    perspectiveId: 'beyonder',
+    perspectiveNote: 'Beyonders speak exclusively with Sweik',
+    backdrop: 'beyonder_threshold',
+    ambientAudio: 'threshold_drone',
+    isBeyonderInterlude: true,
+    timelineOrder: 12,
+    summary: 'The Third Beyonder examines "Nothing" with Sweik—refusing to invent hidden motives for Silvy.',
+    lines: [
+      {
+        id: 'c3b_1',
+        speaker: 'beyonder',
+        speakerLabel: 'Beyonder III — The Keeper',
+        text: 'You stood at a doorway with three people behind your elbow and answered a fair question with one word: "Nothing."',
+        pauseMs: 420,
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'sad', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3b_2',
+        speaker: 'sweik',
+        expression: 'sad',
+        variant: 'a',
+        speakerLabel: 'Sweik',
+        text: 'What else could I have said with everyone listening? Even if I tried to apologize for showing up, they would have turned it into another joke.',
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'quiet' },
+          { characterId: 'sweik', expression: 'sad', variant: 'a', position: 'right', emphasis: 'active' },
+        ],
+      },
+      {
+        id: 'c3b_3',
+        speaker: 'beyonder',
+        speakerLabel: 'Beyonder III — The Keeper',
+        text: 'Understand something cleanly, Sweik: do not imagine a secret wish behind her question. She asked what you wanted. She had every right to ask.',
+        actors: [
+          { characterId: 'beyonder', expression: 'neutral', position: 'left', emphasis: 'active' },
+          { characterId: 'sweik', expression: 'thinking', variant: 'a', position: 'right', emphasis: 'quiet' },
+        ],
+      },
+      {
+        id: 'c3b_4',
+        speaker: 'beyonder',
+        speakerLabel: 'Beyonder III — The Keeper',
+        text: 'The room is over. What follows is only the afterimage.',
+        pauseMs: 450,
+      },
+    ],
+    nextSceneId: 'ch4_screens_sweik',
+  },
+];

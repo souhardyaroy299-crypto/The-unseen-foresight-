@@ -1,0 +1,8 @@
+{
+  "name": "The Unseen Foresight",
+  "description": "An ensemble psychological narrative game about memory, perspective, social pressure, boundaries, and the unseen consequences behind ordinary moments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

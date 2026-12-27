@@ -1,0 +1,88 @@
+import { EndingDefinition } from '../game/types';
+
+export const ENDINGS: Record<EndingDefinition['id'], EndingDefinition> = {
+  quiet_acceptance: {
+    id: 'quiet_acceptance',
+    title: 'Quiet Acceptance',
+    subtitle: 'Ending I · Boundaries Kept Intact',
+    epigraph: 'Some conversations end clearly precisely because someone respected them enough to stop typing.',
+    paragraphs: [
+      'December does not turn into a reunion. No hidden letter arrives in January. Silvy’s words remain exactly what they were on the screen: plain, deliberate, and finished.',
+      'Between the courtyard of 2008 and the desk light of 2026, Sweik stops trying to retroactively edit the boy who only said "Nothing." Instead, he leaves the doorway where it stood and steps cleanly into his own present.',
+      'Alky, Adi, Avi, and Soum keep living inside memories that do not quite agree with one another—and that disagreement turns out to be ordinary life, not a mystery waiting to be solved.',
+    ],
+    closingLine: 'Peace holds best when neither side is asked to reopen a closed door.',
+    ensembleNotes: [
+      { characterId: 'silvy', note: 'Her boundary stands respected. Her life remains entirely her own.' },
+      { characterId: 'sweik', note: 'Accepts silence without rewriting the past or pressing further.' },
+      { characterId: 'adi', note: 'Understands that reassurance cannot replace asking what someone wants.' },
+      { characterId: 'avi', note: 'Carries a quieter sense of what a loud dare costs in silence.' },
+      { characterId: 'alky', note: 'Moves forward in his own routine; the afternoon lives only as a brief memory.' },
+      { characterId: 'soum', note: 'Notices how even a spectator helps shape the atmosphere of a room.' },
+      { characterId: 'beyonder', note: 'Withdraws from the threshold once Sweik stops asking the past to answer back.' },
+    ],
+  },
+  measured_clarity: {
+    id: 'measured_clarity',
+    title: 'Measured Clarity',
+    subtitle: 'Ending II · Separate Accounts',
+    epigraph: 'One afternoon can survive intact inside six incompatible memories.',
+    paragraphs: [
+      'By looking across every perspective—the instigator’s urgency, the reassurer’s shortcut, the provoker’s noise, the audience’s giggle, the silence at the gate—the past loses its mythic weight.',
+      'What happened was smaller, clumsier, and far more human than years of hindsight made it appear. No villains orchestrated it. No secret promise waited behind it.',
+      'Each person leaves with their own unaltered account. And in that clarity, no one has to invent a sequel for anyone else.',
+    ],
+    closingLine: 'Understanding how something unfolded does not require putting it back together.',
+    ensembleNotes: [
+      { characterId: 'silvy', note: 'Clear, unburdened by anyone else’s reconstruction of her silence.' },
+      { characterId: 'sweik', note: 'Distinguishes verifiable facts from years of over-interpretation.' },
+      { characterId: 'adi', note: 'Retains his steady nature, more cautious about speaking over hesitation.' },
+      { characterId: 'avi', note: 'Recognizes the gap between a joke remembered and a room experienced.' },
+      { characterId: 'alky', note: 'Sees that pushing momentum forward always leaves footprints somewhere.' },
+      { characterId: 'soum', note: 'Documents the small pauses everyone else talked straight past.' },
+      { characterId: 'beyonder', note: 'Notes that clarity, once earned, needs no voice to repeat it.' },
+    ],
+  },
+  fragmented_echoes: {
+    id: 'fragmented_echoes',
+    title: 'Fragmented Echoes',
+    subtitle: 'Ending III · Memory Unreconciled',
+    epigraph: 'When everyone speaks from a different year, even honest words arrive out of sync.',
+    paragraphs: [
+      'Across the ensemble, fragments remain stubbornly mismatched. To Avi, the afternoon was a passing dare; to Adi, a clumsy attempt to keep things moving; to Alky, a nudge toward closure; to Soum, a corner giggle barely recalled.',
+      'Sweik accepts Silvy’s boundary in December, yet the habit of replaying old sentences lingers faintly in the margins—quietly examined whenever the Beyonders speak at the threshold.',
+      'Growth continues alongside imperfection. Reconstruction is rarely spotless.',
+    ],
+    closingLine: 'Not every echo fades on schedule. Sometimes you simply learn to work beside it.',
+    ensembleNotes: [
+      { characterId: 'silvy', note: 'Her peace stays intact beyond the echoes of the group.' },
+      { characterId: 'sweik', note: 'Moves forward in engineering and life while carrying honest questions.' },
+      { characterId: 'adi', note: 'Remains a friend across distance, still preferring calm water.' },
+      { characterId: 'avi', note: 'Remembers the lighter half of a moment others still measure carefully.' },
+      { characterId: 'alky', note: 'Has long since shifted his focus to new rooms and new decisions.' },
+      { characterId: 'soum', note: 'Keeps the story filed under ordinary school memories.' },
+      { characterId: 'beyonder', note: 'Remains a faint observer in Sweik’s quieter hours of reflection.' },
+    ],
+  },
+  unresolved_distance: {
+    id: 'unresolved_distance',
+    title: 'Unresolved Distance',
+    subtitle: 'Ending IV · The Unfinished Margin',
+    epigraph: 'Silence is not an empty page. It is an answer written without extra ink.',
+    paragraphs: [
+      'Years rarely grant tidy summaries. Messages stop, group chats go muted, and the people who once crowded a doorway end up in completely separate neighborhoods of thought.',
+      'Still, December 2026 marks a real change: the moment Sweik chooses restraint instead of repeating old pressure, letting distance stay distance.',
+      'What lies ahead remains genuinely unwritten—not because something secret is hidden around the corner, but because the future belongs to people making ordinary choices one day at a time.',
+    ],
+    closingLine: 'Step away cleanly, and let tomorrow arrive without the weight of yesterday’s doorway.',
+    ensembleNotes: [
+      { characterId: 'silvy', note: 'Completely independent, undisturbed.' },
+      { characterId: 'sweik', note: 'Leaves the final word unspoken out of respect for peace.' },
+      { characterId: 'adi', note: 'Checks in less often; wishes everyone well from afar.' },
+      { characterId: 'avi', note: 'Rarely mentions school corridors anymore.' },
+      { characterId: 'alky', note: 'Occupies another chapter altogether.' },
+      { characterId: 'soum', note: 'Remembers faces clearly and exact words only in fragments.' },
+      { characterId: 'beyonder', note: 'Closes the ledger without declaring a winner.' },
+    ],
+  },
+};
